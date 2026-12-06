@@ -1,0 +1,83 @@
+// ─── APP CONFIGURATION ───────────────────────────────────────────────────────
+export const CONFIG = {
+  pathThickness: "2",
+  pathOpacity: 1,
+  xrayThickness: "2.5",
+  xrayOpacity: 0.4,
+};
+
+// ─── FEST MODE DATA ───────────────────────────────────────────────────────────
+export const FEST_EVENTS = {
+  'PRP_101':          { title: 'Creativity Club Design Sprint', color: '#ff5a3c', time: '10:00 AM' },
+  'PRP_210':          { title: 'Debate Club Mock Trials',       color: '#b8d84a', time: '1:00 PM'  },
+  'PRP_202':          { title: 'VinnovateIT B3',                color: '#4fa3d1', time: '9:00 AM'  },
+  'PRP_node_lobby_G': { title: 'BunkBuddies Promo Booth',       color: '#d8b65a', time: 'All Day'  },
+  'SJT_211':          { title: 'Hexa-thon',                     color: '#c7df62', time: '3:00 PM'  },
+  'SJT_311':          { title: 'TAM Bidathon 3.0',              color: '#e59d52', time: '8:00 AM'  },
+};
+
+// ─── DESIGN TOKENS: DARK — ARCHITECTURAL WAYFINDING ─────────────────────────
+export const DARK = {
+  bg0:             '#11110f',
+  bg1:             '#191916',
+  bg2:             '#211f1b',
+  bg3:             '#2a2822',
+  border:          '#39362f',
+  borderGlow:      '#655f52',
+  cyan:            '#ff6a4d',
+  cyanDim:         '#b94a36',
+  cyanGlow:        'rgba(255,106,77,0.14)',
+  cyanGlow2:       'rgba(255,106,77,0.07)',
+  amber:           '#d7e56c',
+  red:             '#ff6a4d',
+  redGlow:         'rgba(255,106,77,0.12)',
+  green:           '#5e860f',
+  routePath:       '#d7e56c',
+  shared:          '#74b9d6',
+  sharedGlow:      'rgba(116,185,214,0.13)',
+  text0:           '#f3eee3',
+  text1:           '#bcb6aa',
+  text2:           '#777168',
+  gridLine:        'rgba(243,238,227,0.035)',
+  mapBg:           '#151512',
+  mapGrid:         'rgba(243,238,227,0.055)',
+  corridorStroke:  '#6d685e',
+  corridorOpacity: '0.68',
+  nodeOpacity:     '0.95',
+  labelBg:         'rgba(17,17,15,0.92)',
+  legendBg:        'rgba(25,25,22,0.96)',
+  titleGradient:   'linear-gradient(135deg, #f3eee3 0%, #ff6a4d 100%)',
+};
+
+// ─── DESIGN TOKENS: LIGHT ────────────────────────────────────────────────────
+export const LIGHT = {
+  bg0:             '#eee9df',
+  bg1:             '#f7f3ea',
+  bg2:             '#e6e0d5',
+  bg3:             '#d9d1c3',
+  border:          '#bdb5a8',
+  borderGlow:      '#777064',
+  cyan:            '#d94a32',
+  cyanDim:         '#a53b2a',
+  cyanGlow:        'rgba(217,74,50,0.12)',
+  cyanGlow2:       'rgba(217,74,50,0.06)',
+  amber:           '#667b20',
+  red:             '#c53d2b',
+  redGlow:         'rgba(197,61,43,0.1)',
+  green:           '#567b25',
+  routePath:       '#3f8a12',
+  shared:          '#347d99',
+  sharedGlow:      'rgba(52,125,153,0.1)',
+  text0:           '#171613',
+  text1:           '#514c43',
+  text2:           '#7c756a',
+  gridLine:        'rgba(23,22,19,0.055)',
+  mapBg:           '#ded8cc',
+  mapGrid:         'rgba(23,22,19,0.07)',
+  corridorStroke:  '#716b61',
+  corridorOpacity: '0.55',
+  nodeOpacity:     '0.9',
+  labelBg:         'rgba(247,243,234,0.94)',
+  legendBg:        'rgba(247,243,234,0.98)',
+  titleGradient:   'linear-gradient(135deg, #171613 0%, #d94a32 100%)',
+};
