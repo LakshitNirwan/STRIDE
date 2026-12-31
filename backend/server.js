@@ -48,7 +48,13 @@ const pool = new Pool({
 });
 
 const SESSION_TTL_MS = 10 * 60 * 1000;
-const SESSION_SECRET = process.env.STRIDE_SESSION_SECRET || 'stride-development-secret-change-me';
+// Never sign sessions with a published default. A configured persistent
+// secret is required to keep sessions valid across restarts/replicas.
+const configuredSessionSecret = process.env.STRIDE_SESSION_SECRET?.trim();
+const SESSION_SECRET = configuredSessionSecret || crypto.randomBytes(32);
+if (!configuredSessionSecret) {
+  console.warn('STRIDE_SESSION_SECRET is unset; using an ephemeral secret. Configure a persistent random secret before production use.');
+}
 const b64url = (value) => Buffer.from(value).toString('base64url');
 const signSession = (user) => {
   const payload = { uid: Number(user.id), iat: Date.now(), exp: Date.now() + SESSION_TTL_MS };
