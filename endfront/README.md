@@ -1,22 +1,18 @@
-# React + Vite
+# STRIDE frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite interface for the campus map, route selection, floor indicators, schedules, live reports and shared location pins.
 
-Currently, two official plugins are available:
+From this directory:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm ci
+cp .env.example .env
+npm run dev
+npm test
+npm run build
+npm run benchmark
+```
 
-## React Compiler
+`VITE_API_URL` points to the Express backend. Frontend environment values are public; do not put secrets here. Run the backend against a dedicated local database as described in the [project README](../README.md).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-
-## My Schedule
-
-STRIDE now includes a schedule-aware planning layer. The navigation drawer no longer exposes Saved Routes; My Schedule opens as a non-modal floating panel and stores the user's timetable in browser local storage. Each class references an STRIDE building and map-node destination, allowing `SHOW ON MAP` to switch the active building and destination without changing the routing engine.
-
-This first implementation intentionally keeps schedule persistence client-side. The schedule data model is ready to be moved to PostgreSQL in a later pass without coupling the UI to the database.
+The routing engine is kept in `src/utils/pathfinding.js` and tested without React or a live database. `usePathfinder` memoizes graph construction by map and blocked-node set while preserving the existing route rendering contract.
